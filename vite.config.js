@@ -18,7 +18,7 @@ export default defineConfig({
       resolvers: [ElementPlusResolver()],
     }),
     Components({
-      resolvers: [ElementPlusResolver()],
+      resolvers: [ElementPlusResolver({importStyle: 'sass'})],
     }),
     ElementPlus({
       useSource: true,
@@ -29,11 +29,15 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
-  css: {
+css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use "@/styles/element-plus.scss" as *;`
+        // 自动导入scss文件
+        additionalData: `
+          @use "@/styles/element/index.scss" as *;
+          @use "@/styles/var.scss" as *;
+        `,
       }
     }
-  },
+  }
 })
