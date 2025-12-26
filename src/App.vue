@@ -1,16 +1,4 @@
 <script setup>
-    import { getCategoryAPI } from '@/apis/testAPI';
-    import { onMounted } from 'vue';
-    import { RouterView } from 'vue-router';
-
-    onMounted(() => {
-        getCategoryAPI().then(res => {
-            console.log(res);
-        }).catch(err => {
-            console.log(err);
-        })
-    })
-
 </script>
 
 <template>

@@ -1,19 +1,9 @@
 <script setup>
 import { useScroll } from '@vueuse/core';
-import { getCategoryAPI } from '@/apis/layout';
-import { onMounted, ref } from 'vue';
+import { useCategoryStore } from '@/stores/category';
 
 const { y } = useScroll(window)
-
-const categoryList = ref([])
-const getCategory = async () => {
-  const res = await getCategoryAPI()
-  categoryList.value = res.result
-}
-
-onMounted(() => {
-  getCategory()
-})
+const categoryStore = useCategoryStore();
 
 </script>
 
@@ -23,7 +13,7 @@ onMounted(() => {
             <RouterLink class="logo" to="/" />
             <!-- 导航区域 -->
             <ul class="app-header-nav ">
-                <li class="home" v-for="item in categoryList" :key="item.id">
+                <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
                     <RouterLink to="/">{{ item.name }}</RouterLink>
                 </li>
             </ul>
