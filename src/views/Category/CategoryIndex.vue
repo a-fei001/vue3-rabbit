@@ -3,7 +3,7 @@
 </script>
 
 <template>
-    我是分类
+    <div>我是分类</div>
 </template>
 
 <style scoped>
