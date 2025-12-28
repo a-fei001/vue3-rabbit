@@ -1,8 +1,12 @@
 import httpInstance from "@/utils/http";
 
-export function getBannerAPI() {
+export function getBannerAPI(params = {}) {
+    const { distributionSite = '1' } = params
     return httpInstance({
-        url: '/home/banner'
+        url: '/home/banner',
+        params: {
+            distributionSite
+        }
     })
 }
 
@@ -19,7 +23,7 @@ export function getHotAPI() {
 }
 
 export const getGoodsAPI = () => {
-  return httpInstance({
-    url: '/home/goods'
-  })
+    return httpInstance({
+        url: '/home/goods'
+    })
 }
