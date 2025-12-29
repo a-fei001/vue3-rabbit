@@ -4,13 +4,20 @@ import { useRoute } from 'vue-router';
 import { getCategoryAPI } from '@/apis/category'
 import { getBannerAPI } from '@/apis/home'
 import GoodsItem from '../Home/components/GoodsItem.vue';
+import { onBeforeRouteUpdate } from 'vue-router';
 
 const categoryData = ref({})
 const route = useRoute()
-const getCategory = async () => {
-    const res = await getCategoryAPI(route.params.id)
+const getCategory = async (id = route.params.id) => {
+    const res = await getCategoryAPI(id)
     categoryData.value = res.result
 }
+
+onBeforeRouteUpdate((to) => {
+    console.log('路由变化了')
+    // 发送请求需要使用最新的路由参数
+    getCategory(to.params.id)
+})
 
 const bannerList = ref([])
 const getBanner = async () => {
