@@ -1,5 +1,9 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { loginAPI } from "@/apis/use";
+import { ElMessage } from "element-plus";
+import 'element-plus/theme-chalk/el-message.css'
 
 const form = ref({
   account: "",
@@ -26,12 +30,19 @@ const rules = {
 }
 
 const formRef = ref(null)
+const router = useRouter()
 const doLogin = () => { 
-    formRef.value.validate((valid)=>{
+    const {account, password} = form.value
+    formRef.value.validate(async (valid)=>{
         console.log(valid)
         if (valid) {
             // TODO LOGIN
-            console.log('登录成功')
+            const res = loginAPI({ account, password })
+            console.log(res)
+            // 1. 提示用户
+            ElMessage({type:'success',message:'登录成功'})
+            // 2. 跳转首页
+            router.replace({path: '/'})
         } 
     })
 }
