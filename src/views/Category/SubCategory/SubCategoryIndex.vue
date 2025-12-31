@@ -28,6 +28,12 @@ const getGoodList = async () => {
 onMounted(() => {
     getGoodList()
 })
+
+const tabChange = () => {
+    console.log('tab切换了', reqData.value.sortFiled)
+    reqData.value.page = 1
+    getGoodList()
+}
 </script>
 
 <template>
@@ -43,7 +49,7 @@ onMounted(() => {
       </el-breadcrumb>
     </div>
     <div class="sub-container">
-      <el-tabs>
+      <el-tabs v-model="reqData.sortFiled" @tab-change="tabChange">
         <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
         <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
