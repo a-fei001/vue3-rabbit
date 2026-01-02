@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import {  useUserStore } from '@/stores/user'
+import {  useRouter }  from 'vue-router'
 
 // 创建axios实例
 const httpInstance = axios.create({
@@ -22,11 +23,20 @@ httpInstance.interceptors.request.use(config => {
 
 // axios响应式拦截器
 httpInstance.interceptors.response.use(res => res.data, e => {
+    const userStore =  useUserStore()
+     const router = useRouter()
     // 统一错误提示
     ElMessage({
         type : 'warning',
         message  : e.response.data.message
     })
+    // 401 token失效处理
+    if(e.response.status === 401){
+        //  清除用户信息
+        userStore.clearUserInfo()
+        //  跳转到登录页面
+         router.push('/login')
+    }
     return Promise.reject(e)
 })
 
