@@ -1,9 +1,11 @@
 <script setup>
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { loginAPI } from "@/apis/use";
 import { ElMessage } from "element-plus";
 import 'element-plus/theme-chalk/el-message.css'
+import { useUserStore } from "@/stores/user";
+
+const userStore = useUserStore()
 
 const form = ref({
   account: "",
@@ -36,9 +38,7 @@ const doLogin = () => {
     formRef.value.validate(async (valid)=>{
         console.log(valid)
         if (valid) {
-            // TODO LOGIN
-            const res = loginAPI({ account, password })
-            console.log(res)
+            userStore.getUserInfo({account, password})        
             // 1. 提示用户
             ElMessage({type:'success',message:'登录成功'})
             // 2. 跳转首页
